@@ -38,10 +38,21 @@ type Campaign struct {
 	SettledAt        *time.Time `json:"settledAt,omitempty"`
 }
 
+type ExecutionLog struct {
+	ID          int64     `json:"id"`
+	CampaignID  int64     `json:"campaignId"`
+	OldQuantity int64     `json:"oldQuantity"`
+	NewQuantity int64     `json:"newQuantity"`
+	Note        string    `json:"note"`
+	CreatedAt   time.Time `json:"createdAt"`
+}
+
 type Store struct {
-	mu        sync.Mutex
-	NextID    int64      `json:"nextId"`
-	Campaigns []Campaign `json:"campaigns"`
+	mu            sync.Mutex
+	NextID        int64          `json:"nextId"`
+	NextLogID     int64          `json:"nextLogId"`
+	Campaigns     []Campaign     `json:"campaigns"`
+	ExecutionLogs []ExecutionLog `json:"executionLogs"`
 }
 
 type CampaignRequest struct {
@@ -98,7 +109,13 @@ func loadStore() (*Store, error) {
 	if err := os.MkdirAll(filepath.Dir(dataFile), 0755); err != nil {
 		return nil, err
 	}
-	store := &Store{Campaigns: seedCampaigns()}
+	seedCampaignsList, seedLogs := seedCampaigns()
+	store := &Store{
+		Campaigns:     seedCampaignsList,
+		ExecutionLogs: seedLogs,
+		NextID:        3,
+		NextLogID:     5,
+	}
 	raw, err := os.ReadFile(dataFile)
 	if errors.Is(err, os.ErrNotExist) {
 		return store, store.saveLocked()
@@ -116,9 +133,9 @@ func loadStore() (*Store, error) {
 	return store, nil
 }
 
-func seedCampaigns() []Campaign {
+func seedCampaigns() ([]Campaign, []ExecutionLog) {
 	now := time.Now().Add(-2 * time.Hour).UTC()
-	return []Campaign{
+	campaigns := []Campaign{
 		{
 			ID:               1,
 			ClientName:       "北辰生鲜",
@@ -157,6 +174,41 @@ func seedCampaigns() []Campaign {
 			SettledAt:        ptrTime(now),
 		},
 	}
+	logs := []ExecutionLog{
+		{
+			ID:          1,
+			CampaignID:  1,
+			OldQuantity: 0,
+			NewQuantity: 8500,
+			Note:        "首次登记执行数据。",
+			CreatedAt:   now.Add(-48 * time.Hour),
+		},
+		{
+			ID:          2,
+			CampaignID:  1,
+			OldQuantity: 8500,
+			NewQuantity: 9800,
+			Note:        "已完成截至昨日的搜索点击交付。",
+			CreatedAt:   now,
+		},
+		{
+			ID:          3,
+			CampaignID:  2,
+			OldQuantity: 0,
+			NewQuantity: 28000,
+			Note:        "首批信息流投放完成。",
+			CreatedAt:   now.Add(-60 * time.Hour),
+		},
+		{
+			ID:          4,
+			CampaignID:  2,
+			OldQuantity: 28000,
+			NewQuantity: 31500,
+			Note:        "超量投放已由客户经理确认。",
+			CreatedAt:   now.Add(-4 * time.Hour),
+		},
+	}
+	return campaigns, logs
 }
 
 func (s *Store) handleCampaigns(w http.ResponseWriter, r *http.Request) {
@@ -232,6 +284,8 @@ func (s *Store) handleCampaignByID(w http.ResponseWriter, r *http.Request) {
 	switch {
 	case r.Method == http.MethodPut && action == "execution":
 		s.updateExecution(w, r, id)
+	case r.Method == http.MethodGet && action == "execution-logs":
+		s.listExecutionLogs(w, id)
 	case r.Method == http.MethodPost && action == "settlement":
 		s.generateSettlement(w, id)
 	case r.Method == http.MethodPost && action == "confirm":
@@ -266,15 +320,31 @@ func (s *Store) updateExecution(w http.ResponseWriter, r *http.Request, id int64
 	}
 	if item.Status == "settled" {
 		s.mu.Unlock()
-		writeJSON(w, http.StatusBadRequest, ErrorResponse{Error: "已结算活动不能再修改执行数据"})
+		writeJSON(w, http.StatusForbidden, ErrorResponse{Error: "活动已结算，无法修改执行数据。如需调整请联系财务重新开启结算。"})
 		return
 	}
+	oldQuantity := item.ExecutedQuantity
 	item.ExecutedQuantity = req.ExecutedQuantity
 	item.ExecutionNote = note
 	item.SettlementAmount = roundMoney(float64(req.ExecutedQuantity) * item.UnitPrice)
 	item.SettlementStatus = "pending"
 	item.Status = "executing"
-	item.UpdatedAt = time.Now().UTC()
+	now := time.Now().UTC()
+	item.UpdatedAt = now
+
+	if oldQuantity != req.ExecutedQuantity {
+		logEntry := ExecutionLog{
+			ID:          s.NextLogID,
+			CampaignID:  id,
+			OldQuantity: oldQuantity,
+			NewQuantity: req.ExecutedQuantity,
+			Note:        note,
+			CreatedAt:   now,
+		}
+		s.NextLogID++
+		s.ExecutionLogs = append(s.ExecutionLogs, logEntry)
+	}
+
 	updated := *item
 	err := s.saveLocked()
 	s.mu.Unlock()
@@ -345,6 +415,27 @@ func (s *Store) confirmSettlement(w http.ResponseWriter, id int64) {
 	writeJSON(w, http.StatusOK, updated)
 }
 
+func (s *Store) listExecutionLogs(w http.ResponseWriter, id int64) {
+	s.mu.Lock()
+	_, ok := s.findLocked(id)
+	if !ok {
+		s.mu.Unlock()
+		writeJSON(w, http.StatusNotFound, ErrorResponse{Error: "投放活动不存在"})
+		return
+	}
+	logs := make([]ExecutionLog, 0)
+	for _, log := range s.ExecutionLogs {
+		if log.CampaignID == id {
+			logs = append(logs, log)
+		}
+	}
+	sort.Slice(logs, func(i, j int) bool {
+		return logs[i].CreatedAt.After(logs[j].CreatedAt)
+	})
+	s.mu.Unlock()
+	writeJSON(w, http.StatusOK, map[string]any{"logs": logs})
+}
+
 func (s *Store) findLocked(id int64) (*Campaign, bool) {
 	for i := range s.Campaigns {
 		if s.Campaigns[i].ID == id {
@@ -375,6 +466,19 @@ func (s *Store) ensureNextID() {
 	}
 	if s.NextID < 1 {
 		s.NextID = 1
+	}
+
+	var maxLogID int64
+	for _, log := range s.ExecutionLogs {
+		if log.ID > maxLogID {
+			maxLogID = log.ID
+		}
+	}
+	if s.NextLogID <= maxLogID {
+		s.NextLogID = maxLogID + 1
+	}
+	if s.NextLogID < 1 {
+		s.NextLogID = 1
 	}
 }
 

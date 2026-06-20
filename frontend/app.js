@@ -68,6 +68,73 @@ function renderCampaigns(campaigns) {
   document.querySelector("#settledCount").textContent = counts.settled;
 }
 
+function formatDateTime(isoString) {
+  const date = new Date(isoString);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+async function loadExecutionLogs(campaignId) {
+  const data = await request(`/api/campaigns/${campaignId}/execution-logs`);
+  return data.logs || [];
+}
+
+function renderHistoryItem(log) {
+  const item = document.createElement("div");
+  item.className = "history-item";
+  item.innerHTML = `
+    <span class="history-item-dot"></span>
+    <div class="history-item-head">
+      <span class="history-item-quantity">
+        <span class="old-qty"></span>
+        <span class="arrow">→</span>
+        <span class="new-qty"></span>
+      </span>
+      <span class="history-item-time"></span>
+    </div>
+    <p class="history-item-note"></p>
+  `;
+  item.querySelector(".old-qty").textContent = number.format(log.oldQuantity);
+  item.querySelector(".new-qty").textContent = number.format(log.newQuantity);
+  item.querySelector(".history-item-time").textContent = formatDateTime(log.createdAt);
+  item.querySelector(".history-item-note").textContent = log.note || "无备注";
+  return item;
+}
+
+function setupHistoryToggle(node, item) {
+  const toggleBtn = node.querySelector(".history-toggle");
+  const panel = node.querySelector(".history-panel");
+  const list = node.querySelector(".history-list");
+  const empty = node.querySelector(".history-empty");
+  const countBadge = node.querySelector(".history-count-badge");
+  let loaded = false;
+  let expanded = false;
+
+  toggleBtn.addEventListener("click", async () => {
+    expanded = !expanded;
+    toggleBtn.classList.toggle("expanded", expanded);
+    panel.hidden = !expanded;
+
+    if (expanded && !loaded) {
+      try {
+        const logs = await loadExecutionLogs(item.id);
+        loaded = true;
+        countBadge.textContent = logs.length;
+        list.textContent = "";
+        if (logs.length === 0) {
+          empty.hidden = false;
+        } else {
+          empty.hidden = true;
+          logs.forEach((log) => list.appendChild(renderHistoryItem(log)));
+        }
+      } catch (error) {
+        empty.hidden = false;
+        empty.textContent = "加载失败：" + error.message;
+      }
+    }
+  });
+}
+
 function renderCampaign(item) {
   const node = template.content.firstElementChild.cloneNode(true);
   node.querySelector("h3").textContent = item.campaignName;
@@ -134,6 +201,8 @@ function renderCampaign(item) {
       showMessage(error.message, true);
     }
   });
+
+  setupHistoryToggle(node, item);
 
   return node;
 }

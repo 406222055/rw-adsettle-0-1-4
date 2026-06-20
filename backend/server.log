@@ -41,3 +41,37 @@
 2026/06/20 18:32:08 main.go:433: GET /styles.css
 2026/06/20 18:32:08 main.go:433: GET /app.js
 2026/06/20 18:32:08 main.go:433: GET /api/campaigns
+2026/06/20 21:09:45 main.go:93: listening on http://127.0.0.1:8096
+2026/06/20 21:09:45 main.go:95: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/20 21:10:45 main.go:93: listening on http://127.0.0.1:8096
+2026/06/20 21:11:00 main.go:537: GET /
+2026/06/20 21:11:00 main.go:537: GET /styles.css
+2026/06/20 21:11:00 main.go:537: GET /app.js
+2026/06/20 21:11:00 main.go:537: GET /api/campaigns
+2026/06/20 21:11:00 main.go:537: GET /@vite/client
+2026/06/20 21:11:05 main.go:537: GET /api/campaigns
+2026/06/20 21:11:22 main.go:537: GET /api/campaigns/1/execution-logs
+2026/06/20 21:11:36 main.go:537: GET /
+2026/06/20 21:11:36 main.go:537: GET /styles.css
+2026/06/20 21:11:36 main.go:537: GET /app.js
+2026/06/20 21:11:36 main.go:537: GET /api/campaigns
+2026/06/20 21:11:37 main.go:537: GET /@vite/client
+2026/06/20 21:11:41 main.go:537: PUT /api/campaigns/2/execution
+2026/06/20 21:11:54 main.go:537: GET /app.js
+2026/06/20 21:11:54 main.go:537: GET /api/campaigns
+2026/06/20 21:11:54 main.go:537: GET /@vite/client
+2026/06/20 21:11:58 main.go:537: PUT /api/campaigns/2/execution
+2026/06/20 21:14:11 main.go:93: listening on http://127.0.0.1:8096
+2026/06/20 21:14:11 main.go:95: listen tcp 127.0.0.1:8096: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/20 21:16:00 main.go:93: listening on http://127.0.0.1:8097
+2026/06/20 21:16:12 main.go:537: GET /api/campaigns/1/execution-logs
+2026/06/20 21:16:27 main.go:537: GET /
+2026/06/20 21:16:28 main.go:537: GET /styles.css
+2026/06/20 21:16:28 main.go:537: GET /app.js
+2026/06/20 21:16:28 main.go:537: GET /api/campaigns
+2026/06/20 21:16:28 main.go:537: GET /@vite/client
+2026/06/20 21:16:40 main.go:537: GET /api/campaigns/1/execution-logs
+2026/06/20 21:16:58 main.go:537: GET /api/campaigns/2/execution-logs
+2026/06/20 21:18:34 main.go:537: PUT /api/campaigns/1/execution
+2026/06/20 21:18:34 main.go:537: GET /api/campaigns
+2026/06/20 21:18:41 main.go:537: GET /api/campaigns/1/execution-logs

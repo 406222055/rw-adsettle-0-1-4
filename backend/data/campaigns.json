@@ -1,5 +1,6 @@
 {
   "nextId": 3,
+  "nextLogId": 6,
   "campaigns": [
     {
       "id": 1,
@@ -11,13 +12,13 @@
       "unitPrice": 4.8,
       "quotedQuantity": 12000,
       "quoteAmount": 57600,
-      "executedQuantity": 9800,
-      "executionNote": "已完成截至昨日的搜索点击交付。",
-      "settlementAmount": 47040,
+      "executedQuantity": 10500,
+      "executionNote": "新增测试变更记录",
+      "settlementAmount": 50400,
       "settlementStatus": "pending",
       "status": "executing",
-      "createdAt": "2026-06-20T08:28:09.6747509Z",
-      "updatedAt": "2026-06-20T08:28:09.6747509Z"
+      "createdAt": "2026-06-20T11:09:45.335057Z",
+      "updatedAt": "2026-06-20T13:18:34.6388126Z"
     },
     {
       "id": 2,
@@ -34,9 +35,51 @@
       "settlementAmount": 69300,
       "settlementStatus": "confirmed",
       "status": "settled",
-      "createdAt": "2026-06-17T08:28:09.6747509Z",
-      "updatedAt": "2026-06-20T08:28:09.6747509Z",
-      "settledAt": "2026-06-20T08:28:09.6747509Z"
+      "createdAt": "2026-06-17T11:09:45.335057Z",
+      "updatedAt": "2026-06-20T11:09:45.335057Z",
+      "settledAt": "2026-06-20T11:09:45.335057Z"
+    }
+  ],
+  "executionLogs": [
+    {
+      "id": 1,
+      "campaignId": 1,
+      "oldQuantity": 0,
+      "newQuantity": 8500,
+      "note": "首次登记执行数据。",
+      "createdAt": "2026-06-18T11:09:45.335057Z"
+    },
+    {
+      "id": 2,
+      "campaignId": 1,
+      "oldQuantity": 8500,
+      "newQuantity": 9800,
+      "note": "已完成截至昨日的搜索点击交付。",
+      "createdAt": "2026-06-20T11:09:45.335057Z"
+    },
+    {
+      "id": 3,
+      "campaignId": 2,
+      "oldQuantity": 0,
+      "newQuantity": 28000,
+      "note": "首批信息流投放完成。",
+      "createdAt": "2026-06-17T23:09:45.335057Z"
+    },
+    {
+      "id": 4,
+      "campaignId": 2,
+      "oldQuantity": 28000,
+      "newQuantity": 31500,
+      "note": "超量投放已由客户经理确认。",
+      "createdAt": "2026-06-20T07:09:45.335057Z"
+    },
+    {
+      "id": 5,
+      "campaignId": 1,
+      "oldQuantity": 9800,
+      "newQuantity": 10500,
+      "note": "新增测试变更记录",
+      "createdAt": "2026-06-20T13:18:34.6388126Z"
     }
   ]
 }
