@@ -158,11 +158,18 @@ function renderCampaign(item) {
   qty.value = item.executedQuantity || "";
   note.value = item.executionNote || "";
 
-  const disabled = item.status === "settled";
-  qty.disabled = disabled;
-  note.disabled = disabled;
-  executionForm.querySelector("button[type='submit']").disabled = disabled;
-  node.querySelector(".settle-btn").disabled = disabled || !item.executedQuantity;
+  const isSettled = item.status === "settled";
+  const settledNotice = node.querySelector(".settled-notice");
+  if (isSettled) {
+    settledNotice.hidden = false;
+  } else {
+    settledNotice.hidden = true;
+  }
+
+  qty.readOnly = isSettled;
+  note.readOnly = isSettled;
+
+  node.querySelector(".settle-btn").disabled = isSettled || !item.executedQuantity;
   node.querySelector(".confirm-btn").disabled = item.status !== "settlement_pending";
 
   executionForm.addEventListener("submit", async (event) => {

@@ -77,3 +77,28 @@
 2026/06/20 21:18:41 main.go:537: GET /api/campaigns/1/execution-logs
 2026/06/20 21:26:06 main.go:93: listening on http://127.0.0.1:8097
 2026/06/20 21:26:06 main.go:95: listen tcp 127.0.0.1:8097: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/20 21:27:46 main.go:93: listening on http://127.0.0.1:8098
+2026/06/20 21:28:17 main.go:535: GET /api/campaigns/1/execution-logs
+2026/06/20 21:28:17 main.go:535: PUT /api/campaigns/1/execution
+2026/06/20 21:28:17 main.go:535: PUT /api/campaigns/1/execution
+2026/06/20 21:28:17 main.go:535: GET /api/campaigns/1/execution-logs
+2026/06/20 21:28:17 main.go:535: PUT /api/campaigns/2/execution
+2026/06/20 21:34:45 main.go:93: listening on http://127.0.0.1:8096
+2026/06/20 21:35:02 main.go:535: GET /
+2026/06/20 21:35:02 main.go:535: GET /styles.css
+2026/06/20 21:35:02 main.go:535: GET /app.js
+2026/06/20 21:35:02 main.go:535: GET /api/campaigns
+2026/06/20 21:35:02 main.go:535: GET /@vite/client
+2026/06/20 21:35:14 main.go:535: GET /
+2026/06/20 21:35:14 main.go:535: GET /styles.css
+2026/06/20 21:35:14 main.go:535: GET /app.js
+2026/06/20 21:35:14 main.go:535: GET /api/campaigns
+2026/06/20 21:35:14 main.go:535: GET /@vite/client
+2026/06/20 21:38:08 main.go:93: listening on http://127.0.0.1:8099
+2026/06/20 21:38:14 main.go:535: GET /
+2026/06/20 21:38:14 main.go:535: GET /styles.css
+2026/06/20 21:38:14 main.go:535: GET /app.js
+2026/06/20 21:38:14 main.go:535: GET /api/campaigns
+2026/06/20 21:38:14 main.go:535: GET /@vite/client
+2026/06/20 21:38:23 main.go:535: PUT /api/campaigns/2/execution
+2026/06/20 21:38:32 main.go:535: GET /api/campaigns/2/execution-logs

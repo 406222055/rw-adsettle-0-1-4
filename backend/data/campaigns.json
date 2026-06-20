@@ -1,6 +1,6 @@
 {
   "nextId": 3,
-  "nextLogId": 7,
+  "nextLogId": 5,
   "campaigns": [
     {
       "id": 1,
@@ -13,12 +13,12 @@
       "quotedQuantity": 12000,
       "quoteAmount": 57600,
       "executedQuantity": 9800,
-      "executionNote": "??????2",
+      "executionNote": "已完成截至昨日的搜索点击交付。",
       "settlementAmount": 47040,
       "settlementStatus": "pending",
       "status": "executing",
-      "createdAt": "2026-06-20T11:27:46.6203709Z",
-      "updatedAt": "2026-06-20T13:28:17.7042613Z"
+      "createdAt": "2026-06-20T11:38:08.8142243Z",
+      "updatedAt": "2026-06-20T11:38:08.8142243Z"
     },
     {
       "id": 2,
@@ -35,9 +35,9 @@
       "settlementAmount": 69300,
       "settlementStatus": "confirmed",
       "status": "settled",
-      "createdAt": "2026-06-17T11:27:46.6203709Z",
-      "updatedAt": "2026-06-20T11:27:46.6203709Z",
-      "settledAt": "2026-06-20T11:27:46.6203709Z"
+      "createdAt": "2026-06-17T11:38:08.8142243Z",
+      "updatedAt": "2026-06-20T11:38:08.8142243Z",
+      "settledAt": "2026-06-20T11:38:08.8142243Z"
     }
   ],
   "executionLogs": [
@@ -47,7 +47,7 @@
       "oldQuantity": 0,
       "newQuantity": 8500,
       "note": "首次登记执行数据。",
-      "createdAt": "2026-06-18T11:27:46.6203709Z"
+      "createdAt": "2026-06-18T11:38:08.8142243Z"
     },
     {
       "id": 2,
@@ -55,7 +55,7 @@
       "oldQuantity": 8500,
       "newQuantity": 9800,
       "note": "已完成截至昨日的搜索点击交付。",
-      "createdAt": "2026-06-20T11:27:46.6203709Z"
+      "createdAt": "2026-06-20T11:38:08.8142243Z"
     },
     {
       "id": 3,
@@ -63,7 +63,7 @@
       "oldQuantity": 0,
       "newQuantity": 28000,
       "note": "首批信息流投放完成。",
-      "createdAt": "2026-06-17T23:27:46.6203709Z"
+      "createdAt": "2026-06-17T23:38:08.8142243Z"
     },
     {
       "id": 4,
@@ -71,23 +71,7 @@
       "oldQuantity": 28000,
       "newQuantity": 31500,
       "note": "超量投放已由客户经理确认。",
-      "createdAt": "2026-06-20T07:27:46.6203709Z"
-    },
-    {
-      "id": 5,
-      "campaignId": 1,
-      "oldQuantity": 9800,
-      "newQuantity": 9800,
-      "note": "??????1",
-      "createdAt": "2026-06-20T13:28:17.6973085Z"
-    },
-    {
-      "id": 6,
-      "campaignId": 1,
-      "oldQuantity": 9800,
-      "newQuantity": 9800,
-      "note": "??????2",
-      "createdAt": "2026-06-20T13:28:17.7042613Z"
+      "createdAt": "2026-06-20T07:38:08.8142243Z"
     }
   ]
 }
