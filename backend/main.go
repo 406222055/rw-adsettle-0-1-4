@@ -332,18 +332,16 @@ func (s *Store) updateExecution(w http.ResponseWriter, r *http.Request, id int64
 	now := time.Now().UTC()
 	item.UpdatedAt = now
 
-	if oldQuantity != req.ExecutedQuantity {
-		logEntry := ExecutionLog{
-			ID:          s.NextLogID,
-			CampaignID:  id,
-			OldQuantity: oldQuantity,
-			NewQuantity: req.ExecutedQuantity,
-			Note:        note,
-			CreatedAt:   now,
-		}
-		s.NextLogID++
-		s.ExecutionLogs = append(s.ExecutionLogs, logEntry)
+	logEntry := ExecutionLog{
+		ID:          s.NextLogID,
+		CampaignID:  id,
+		OldQuantity: oldQuantity,
+		NewQuantity: req.ExecutedQuantity,
+		Note:        note,
+		CreatedAt:   now,
 	}
+	s.NextLogID++
+	s.ExecutionLogs = append(s.ExecutionLogs, logEntry)
 
 	updated := *item
 	err := s.saveLocked()

@@ -75,3 +75,5 @@
 2026/06/20 21:18:34 main.go:537: PUT /api/campaigns/1/execution
 2026/06/20 21:18:34 main.go:537: GET /api/campaigns
 2026/06/20 21:18:41 main.go:537: GET /api/campaigns/1/execution-logs
+2026/06/20 21:26:06 main.go:93: listening on http://127.0.0.1:8097
+2026/06/20 21:26:06 main.go:95: listen tcp 127.0.0.1:8097: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
